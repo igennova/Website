@@ -65,17 +65,27 @@ export const portfolio = {
     description: "Open-source bounties via Gumroad / Antiwork",
   },
   /**
-   * Instagram clipping / video-editing work. Fill in `handle` (without @) and
-   * paste reel or post URLs into `reels`; each one renders as an embedded clip.
+   * Instagram clipping / video-editing work, shown hanging on a wire.
+   * `url` is the post or reel link. Add `video` (an mp4 in /public/videos) to
+   * play the clip itself on the card; without it the card shows the post cover.
+   * `wide` hangs a 16:9 card instead of a 9:16 one.
    */
   instagram: {
     handle: "luckkkeeyyy",
     tagline: "Short-form clips, cut and edited with Claude",
-    workflow: ["Find the moment", "Clip it", "Edit with Claude", "Post"],
-    reels: [
-      "https://www.instagram.com/p/DgkmGyHtF2h/",
-      "https://www.instagram.com/p/Df7YLCONOKs/",
-    ] as string[],
+    clips: [
+      {
+        url: "https://www.instagram.com/p/DgkmGyHtF2h/",
+        video: "/videos/shark-tank.mp4",
+        poster: "/videos/shark-tank.jpg",
+        wide: true,
+      },
+      {
+        url: "https://www.instagram.com/p/Df7YLCONOKs/",
+        video: "/videos/anthropic-ipo.mp4",
+        poster: "/videos/anthropic-ipo.jpg",
+      },
+    ] as { url: string; video?: string; poster?: string; wide?: boolean }[],
   },
   social: {
     github: "https://github.com/igennova",

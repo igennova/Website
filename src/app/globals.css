@@ -1846,3 +1846,167 @@ body {
   opacity: 1;
   transform: none;
 }
+
+/* ── Videos: clips hanging on a wire ── */
+.clothesline {
+  position: relative;
+  padding: 0 18px 8px;
+}
+
+.clothesline__wire {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  overflow: visible;
+}
+
+.clothesline__cable {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 1.5;
+}
+
+.clothesline__current {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 6 94;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.9));
+  animation: wire-current 3.2s linear infinite;
+}
+
+@keyframes wire-current {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+.clothesline__post {
+  position: absolute;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #1a1a1d;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+}
+.clothesline__post--l { left: -4px; }
+.clothesline__post--r { right: -4px; }
+
+.clothesline__clips {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  gap: clamp(12px, 4vw, 24px);
+  padding: 0 0 28px;
+}
+
+.clip-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(220px, 32%);
+  padding-top: 18px;
+  transform-origin: 50% 0;
+  transform: rotate(var(--tilt));
+  animation: clip-sway 6s ease-in-out var(--delay) infinite;
+}
+
+.clip-card--wide {
+  width: min(380px, 56%);
+}
+
+.clip-card--wide .clip-card__media {
+  aspect-ratio: 16 / 9;
+}
+
+@keyframes clip-sway {
+  0%, 100% { transform: rotate(var(--tilt)); }
+  50% { transform: rotate(calc(var(--tilt) * -0.6)); }
+}
+
+.clip-card__pin {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  z-index: 2;
+  width: 14px;
+  height: 32px;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
+}
+
+.clip-card__frame {
+  position: relative;
+  border-radius: 10px;
+  padding: 5px;
+  background: #111113;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1), border-color 0.3s ease;
+}
+
+.clip-card:hover .clip-card__frame {
+  transform: translateY(4px) scale(1.02);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.clip-card__media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #000;
+  container-type: inline-size;
+  cursor: pointer;
+}
+
+.clip-card__media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/*
+ * Instagram's embed is a 54px header, then 4:5 media at the iframe's width.
+ * Widening the iframe to 16/9 ÷ 5/4 ≈ 142.2% makes the media exactly 9:16
+ * of this box; shifting it up 54px and left by half the overflow leaves only
+ * the picture showing.
+ */
+.clip-card__embed {
+  position: absolute;
+  top: -54px;
+  left: -21.11cqw;
+  width: 142.22cqw;
+  height: calc(177.78cqw + 260px);
+  border: 0;
+  pointer-events: none;
+}
+
+.clip-card__sound {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 1;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  color: var(--color-text);
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.clip-card:hover .clip-card__sound,
+.clip-card__media:focus-visible .clip-card__sound {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clothesline__current,
+  .clip-card { animation: none; }
+}

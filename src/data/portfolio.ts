@@ -64,6 +64,19 @@ export const portfolio = {
     earned: "$20k+",
     description: "Open-source bounties via Gumroad / Antiwork",
   },
+  /**
+   * Instagram clipping / video-editing work. Fill in `handle` (without @) and
+   * paste reel or post URLs into `reels`; each one renders as an embedded clip.
+   */
+  instagram: {
+    handle: "luckkkeeyyy",
+    tagline: "Short-form clips, cut and edited with Claude",
+    workflow: ["Find the moment", "Clip it", "Edit with Claude", "Post"],
+    reels: [
+      "https://www.instagram.com/p/DgkmGyHtF2h/",
+      "https://www.instagram.com/p/Df7YLCONOKs/",
+    ] as string[],
+  },
   social: {
     github: "https://github.com/igennova",
     linkedin: "https://www.linkedin.com/in/lalitnegi001/",

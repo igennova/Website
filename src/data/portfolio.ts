@@ -19,6 +19,10 @@ export type ProjectData = {
   live: string;
   /** Screenshot in /public/projects; omit to render a custom visual instead. */
   image?: string;
+  /** Video in /public/projects, played muted in the frame; tap for sound. */
+  video?: string;
+  /** Still shown before the video loads. */
+  poster?: string;
   /** Rendered as a step-by-step pipeline graphic when there is no screenshot. */
   pipeline?: string[];
   /** Rendered as an animated scatter-gather diagram when there is no screenshot. */
@@ -151,6 +155,23 @@ export const portfolio = {
     },
   ] as ExperienceData[],
   projects: [
+    {
+      name: "reelfx",
+      tagline: "A free video editor that runs on your laptop",
+      status: "Open source",
+      description:
+        "Drop in a talking-head clip, pick a template, get a finished reel: captions, cuts, words behind your head, 3D effects and sound. Runs locally with no upload or subscription, and Claude or any MCP agent can do the whole edit for you.",
+      features: [
+        "14 templates, 9:16 / 4:5 / 16:9",
+        "Local transcription with whisper.cpp",
+        "Edits via Claude Code, MCP or the app",
+      ],
+      tech: ["Python", "HyperFrames", "GSAP", "FFmpeg", "MCP"],
+      github: "https://github.com/igennova/reelfx",
+      live: "",
+      video: "/projects/reelfx-launch.mp4",
+      poster: "/projects/reelfx-launch.jpg",
+    },
     {
       name: "Distributed Vector Search",
       tagline: "ANN search engine, built from scratch",

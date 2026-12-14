@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import Image from "next/image";
 import { portfolio, type Project } from "@/data/portfolio";
+import ProjectVideo from "./ProjectVideo";
 import SectionHeader from "./SectionHeader";
 
 function hostname(url: string) {
@@ -22,8 +23,14 @@ function BrowserFrame({ project, priority }: { project: Project; priority?: bool
         </span>
         <span className="project-frame__url">{address}</span>
       </div>
-      <div className="project-frame__viewport">
-        {project.image ? (
+      <div
+        className={`project-frame__viewport${
+          project.video ? " project-frame__viewport--video" : ""
+        }`}
+      >
+        {project.video ? (
+          <ProjectVideo src={project.video} poster={project.poster} name={project.name} />
+        ) : project.image ? (
           <Image
             src={project.image}
             alt={`${project.name} screenshot`}
@@ -168,15 +175,22 @@ function ProjectCard({
         featured || fullWidth ? "project-card--wide sm:col-span-2" : ""
       }`}
     >
-      <a
-        href={project.live || project.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Open ${project.name}`}
-        className="block p-3 pb-0"
-      >
-        <BrowserFrame project={project} priority={featured} />
-      </a>
+      {project.video ? (
+        // The video takes clicks for sound, so this frame isn't a link.
+        <div className="p-3 pb-0">
+          <BrowserFrame project={project} priority={featured} />
+        </div>
+      ) : (
+        <a
+          href={project.live || project.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${project.name}`}
+          className="block p-3 pb-0"
+        >
+          <BrowserFrame project={project} priority={featured} />
+        </a>
+      )}
 
       <div className={`flex flex-1 flex-col p-5 ${featured ? "sm:p-6" : ""}`}>
         <div className="mb-1 flex items-center gap-2 text-xs text-text-muted">
